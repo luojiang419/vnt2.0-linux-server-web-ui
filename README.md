@@ -24,6 +24,21 @@
 - 日志查看入口
 - 设置与主题切换能力
 
+## 更多页面截图
+
+下面这些截图展示了 `VNTS 2.0` 控制台的更多页面与交互细节：
+
+![2026-04-29_12-24-54](assets/screenshots/gallery/2026-04-29_12-24-54.png)
+![2026-04-29_12-25-10](assets/screenshots/gallery/2026-04-29_12-25-10.png)
+![2026-04-29_12-25-33](assets/screenshots/gallery/2026-04-29_12-25-33.png)
+![2026-04-29_12-25-40](assets/screenshots/gallery/2026-04-29_12-25-40.png)
+![2026-04-29_12-25-46](assets/screenshots/gallery/2026-04-29_12-25-46.png)
+![2026-04-29_12-25-49](assets/screenshots/gallery/2026-04-29_12-25-49.png)
+![2026-04-29_12-26-05](assets/screenshots/gallery/2026-04-29_12-26-05.png)
+![2026-04-29_12-26-10](assets/screenshots/gallery/2026-04-29_12-26-10.png)
+![2026-04-29_12-26-21](assets/screenshots/gallery/2026-04-29_12-26-21.png)
+![2026-04-29_12-26-28](assets/screenshots/gallery/2026-04-29_12-26-28.png)
+
 ## 功能概览
 
 - 启动、停止、重启 `vnts2.service`
