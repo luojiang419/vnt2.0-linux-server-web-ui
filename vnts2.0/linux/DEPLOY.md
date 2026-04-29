@@ -1,50 +1,81 @@
 # VNTS 2.0 Linux 快速部署
 
-这个目录包含当前正在使用的 `vnts2` Linux 端部署文件：
+这个目录是可直接复用的 `VNTS 2.0` Linux 部署包。
+
+包含文件：
 
 - `vnts2`
 - `config.toml`
 - `vnts2.service`
 - `install.sh`
 
-## 快速部署
+## 适用环境
 
-1. 将整个 `linux` 目录上传到目标服务器
-2. 按需修改 `config.toml`
-3. 使用 root 执行：
+- Linux 服务器
+- 需要 `root` 权限
+- 建议系统已启用 `systemd`
+
+## 默认部署路径
+
+```bash
+/root/vnts2
+```
+
+## 一键部署
 
 ```bash
 chmod +x ./install.sh ./vnts2
 ./install.sh
 ```
 
-默认会部署到：
-
-```bash
-/root/vnts2
-```
-
-如果你想改部署路径：
+如果你想部署到其他目录：
 
 ```bash
 ./install.sh /your/custom/path
 ```
 
-## 需要重点修改的配置
+## 部署前建议先改的配置
 
-- `tcp_bind` / `quic_bind` / `ws_bind`
-  这是服务监听端口，当前示例是 `2222`
+编辑：
+
+```bash
+config.toml
+```
+
+最常改的字段：
+
+- `tcp_bind`
+- `quic_bind`
+- `ws_bind`
 - `network`
-  虚拟网段
 - `white_list`
-  当前示例只允许 `game`
 - `server_quic_bind`
-  如果要启用多服务器互联，需要改成目标服务器自己的公网地址
 
-## 常用检查命令
+## 部署后验证
 
 ```bash
 systemctl status vnts2.service
+ss -lntup | grep 2222
+journalctl -u vnts2.service -n 50 --no-pager
+```
+
+## 如果你还要部署 Web UI
+
+这个目录只负责 `VNTS` 核心服务。
+
+如果你还想部署服务端控制面板，请回到仓库根目录，使用：
+
+- `server.py`
+- `deploy/vnt-panel.service.example`
+
+## 升级方式
+
+后续升级时，通常只需要：
+
+1. 替换 `vnts2`
+2. 按需更新 `config.toml`
+3. 重启服务
+
+```bash
 systemctl restart vnts2.service
-journalctl -u vnts2.service -f
 ```
