@@ -1,6 +1,6 @@
 # VNTS 2.0 Linux Server Web UI
 
-一个面向 Linux 服务器的 `VNTS 2.0` 服务端控制台项目，包含：
+一个面向 Linux 服务器的 `VNTS 2.0` 异地虚拟组网服务端控制台项目，包含：
 
 - 可直接部署的 `VNTS 2.0` Linux 二进制包
 - 用于管理 `vnts2.service` 的 Web UI
